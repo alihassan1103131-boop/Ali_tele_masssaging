@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shadow Bhai Chat</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #ece5dd;
+}
+
+.header {
+    background: #075e54;
+    color: white;
+    padding: 15px;
+    font-size: 20px;
+}
+
+.chat-box {
+    height: 80vh;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.message {
+    max-width: 70%;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 10px;
+}
+
+.sent {
+    background: #dcf8c6;
+    margin-left: auto;
+}
+
+.received {
+    background: white;
+}
+
+.input-box {
+    display: flex;
+    padding: 10px;
+    background: #fff;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+}
+
+button {
+    padding: 10px;
+    background: #075e54;
+    color: white;
+    border: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Shadow Bhai Chat</div>
+
+<div class="chat-box" id="chat"></div>
+
+<div class="input-box">
+    <input type="text" id="msg" placeholder="Type a message">
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage() {
+    let msg = document.getElementById("msg").value;
+    if (msg === "") return;
+
+    let chat = document.getElementById("chat");
+
+    let message = document.createElement("div");
+    message.className = "message sent";
+    message.innerText = msg;
+
+    chat.appendChild(message);
+
+    document.getElementById("msg").value = "";
+    chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
